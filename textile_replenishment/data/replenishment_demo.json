@@ -1,0 +1,18 @@
+{
+  "scenario_id": "INV-SIM-001",
+  "data_source": "sintetis",
+  "material_code": "BNG-001",
+  "material_name": "Benang Katun Beta",
+  "finished_product_code": "KAIN-BETA-001",
+  "finished_product_name": "Kain Katun Beta",
+  "warehouse_hint": "Gunakan gudang satu langkah dari perusahaan uji, misalnya WH",
+  "initial_stock_kg": 50,
+  "stock_limit_kg": 120,
+  "daily_demand_kg": [40, 55, 35],
+  "receipt_day": 2,
+  "order_options_kg": [80, 100],
+  "baseline_order_kg": 100,
+  "order_fee_idr": 25000,
+  "purchase_cost_per_kg_idr": 10000,
+  "holding_cost_per_kg_per_day_idr": 100
+}

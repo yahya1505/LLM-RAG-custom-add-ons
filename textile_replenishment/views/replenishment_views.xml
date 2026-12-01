@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_replenishment_form" model="ir.ui.view">
+        <field name="name">textile.replenishment.wizard.form</field>
+        <field name="model">textile.replenishment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Simulasi Persediaan Tekstil" duplicate="0" delete="0">
+                <header>
+                    <button name="action_simulate" string="Jalankan Simulasi" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="status">
+                        Beta tiga hari. Stok fisik, kebutuhan komponen MO, dan penerimaan pemasok dibaca dari Odoo.
+                        Alternatif tambahan 80 dan 100 kg disimulasikan tiba pada hari kedua.
+                        Biaya uji: Rp25.000 per pesanan, Rp10.000/kg pembelian, dan Rp100/kg stok akhir per hari.
+                    </div>
+                    <group>
+                        <field name="product_id" options="{'no_create': True}"/>
+                        <field name="warehouse_id" options="{'no_create': True}"/>
+                        <field name="start_date"/>
+                        <field name="stock_limit_kg"/>
+                    </group>
+                    <group string="Tanya AI Persediaan">
+                        <field name="home_question" placeholder="Contoh: Apa risiko stok tiga hari ke depan?"/>
+                        <button name="action_ask_home" string="Kirim pertanyaan" type="object"
+                                class="btn-primary" invisible="not home_question"/>
+                        <field name="home_answer" nolabel="1" colspan="2" invisible="not home_answer"/>
+                        <field name="home_suggestion_1" invisible="1"/>
+                        <field name="home_suggestion_2" invisible="1"/>
+                        <button name="action_use_first_suggestion" string="Salin pertanyaan pertama"
+                                type="object" invisible="not home_suggestion_1"/>
+                        <button name="action_use_second_suggestion" string="Salin pertanyaan kedua"
+                                type="object" invisible="not home_suggestion_2"/>
+                    </group>
+                    <group invisible="not recommendation">
+                        <field name="recommendation"/>
+                    </group>
+                    <field name="dashboard_data" widget="textile_inventory_dashboard" nolabel="1"
+                           invisible="not dashboard_data"/>
+                    <field name="results" nolabel="1" invisible="not results"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_replenishment" model="ir.actions.act_window">
+        <field name="name">Simulasi Persediaan Tekstil</field>
+        <field name="res_model">textile.replenishment.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_replenishment_form"/>
+    </record>
+    <menuitem id="menu_replenishment" name="Simulasi Persediaan Tekstil"
+              action="action_replenishment" groups="mrp.group_mrp_user" sequence="50"/>
+</odoo>

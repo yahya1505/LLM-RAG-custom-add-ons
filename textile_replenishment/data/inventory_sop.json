@@ -1,0 +1,20 @@
+[
+  {
+    "id": "SOP-SIM-01",
+    "title": "Kekurangan bahan produksi",
+    "keywords": ["kekurangan", "komponen", "produksi", "stok"],
+    "excerpt": "Jika proyeksi menunjukkan kekurangan komponen, verifikasi kebutuhan MO dan tanggal penerimaan. Eskalasi ke planner jika bahan tidak dapat tiba sebelum kebutuhan produksi."
+  },
+  {
+    "id": "SOP-SIM-02",
+    "title": "Pemilihan alternatif pemesanan",
+    "keywords": ["biaya", "pemesanan", "kapasitas", "kelayakan"],
+    "excerpt": "Pilih biaya simulasi terendah di antara alternatif yang memenuhi kebutuhan dan batas stok. Konfirmasi jadwal pemasok dan mintakan persetujuan sebelum membuat pesanan."
+  },
+  {
+    "id": "SOP-SIM-03",
+    "title": "Pencatatan hasil hitung fisik",
+    "keywords": ["audit", "opname", "selisih", "penghitungan"],
+    "excerpt": "Catat hasil penghitungan fisik dan minta verifikasi supervisor sebelum menerapkan penyesuaian persediaan."
+  }
+]

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="textile_replenishment.InventoryDashboard">
+        <section t-if="plan" class="w-100 my-3">
+            <h4>Dashboard Persediaan</h4>
+            <dl class="d-flex flex-wrap gap-4 border rounded p-3">
+                <div><dt>Stok fisik awal</dt><dd class="mb-0"><t t-esc="plan.opening"/> kg</dd></div>
+                <div><dt>Kebutuhan produksi</dt><dd class="mb-0"><t t-esc="plan.demandTotal"/> kg</dd></div>
+                <div><dt>Penerimaan terjadwal</dt><dd class="mb-0"><t t-esc="plan.receiptTotal"/> kg</dd></div>
+                <div><dt>Hari kekurangan tanpa pesanan tambahan</dt><dd class="mb-0" t-esc="plan.shortageDays"/></div>
+            </dl>
+            <div t-if="state.chartReady" style="height: 320px; position: relative;">
+                <canvas t-ref="chart" role="img" aria-label="Grafik kebutuhan, penerimaan, dan stok akhir harian"/>
+            </div>
+            <p t-else="" class="text-muted">Grafik gagal dimuat. Rincian tersedia di tabel hasil.</p>
+            <div t-if="plan.shortageDays" class="d-flex flex-wrap gap-2 mt-3">
+                <t t-foreach="plan.shortages" t-as="shortage" t-key="shortage_index">
+                    <button t-if="shortage &gt; 0" type="button" class="btn btn-outline-danger"
+                            t-on-click="() => this.selectAlert(shortage_index)"
+                            t-att-aria-pressed="state.selected === shortage_index ? 'true' : 'false'">
+                        <t t-esc="plan.dates[shortage_index]"/> · Kurang <t t-esc="shortage"/> kg
+                    </button>
+                </t>
+            </div>
+            <div t-if="state.selected !== null" class="border rounded p-3 mt-2" role="status">
+                <strong>Rincian peringatan <t t-esc="plan.dates[state.selected]"/></strong>
+                <p class="mb-0">Kebutuhan MO <t t-esc="plan.demand[state.selected]"/> kg,
+                    penerimaan Odoo <t t-esc="plan.receipts[state.selected]"/> kg,
+                    dan kekurangan <t t-esc="plan.shortages[state.selected]"/> kg
+                    pada proyeksi tanpa pesanan tambahan.</p>
+                <button type="button" class="btn btn-primary mt-2" t-on-click="explainAlert"
+                        t-att-disabled="state.loading">
+                    Jelaskan &amp; Rekomendasikan
+                </button>
+                <label class="form-label d-block mt-3">
+                    Pertanyaan tentang peringatan ini
+                    <textarea class="form-control mt-1" rows="2" maxlength="500" t-model="state.question"
+                              t-att-disabled="state.loading"
+                              placeholder="Contoh: Mengapa opsi 80 kg lebih layak?"/>
+                </label>
+                <button type="button" class="btn btn-outline-primary" t-on-click="sendQuestion"
+                        t-att-disabled="state.loading || !state.question.trim()">Kirim</button>
+                <p t-if="state.loading" class="small text-muted mt-2" role="status">Menunggu jawaban Ollama…</p>
+                <div t-if="state.answer" class="mt-3">
+                    <h5>Penjelasan AI</h5>
+                    <p t-if="state.answer.question"><strong>Pertanyaan</strong><br/><t t-esc="state.answer.question"/></p>
+                    <p class="small text-muted">Model <t t-esc="state.answer.model"/>. Tinjau sebelum mengambil tindakan.</p>
+                    <p style="white-space: pre-wrap;" t-esc="state.answer.answer"/>
+                    <h6>SOP sintetis yang ditemukan</h6>
+                    <ul>
+                        <li t-foreach="state.answer.policies" t-as="policy" t-key="policy.id">
+                            <strong><t t-esc="policy.id"/> · <t t-esc="policy.title"/></strong>
+                            <div t-esc="policy.excerpt"/>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>
